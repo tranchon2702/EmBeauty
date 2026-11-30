@@ -461,19 +461,24 @@ const EmployeeStats = () => {
                   )}
                 </div>
 
-                {/* Top Services */}
+                {/* All services performed in the range */}
                 <div className="bg-white rounded-2xl p-5 border border-stone-200/60 shadow-sm space-y-3">
                   <h2 className="text-xs font-bold text-stone-400 uppercase tracking-wider flex items-center gap-2">
-                    <ShoppingBag className="w-4 h-4 text-[#9E5E6F]" /> Dịch Vụ Phổ Biến
+                    <ShoppingBag className="w-4 h-4 text-[#9E5E6F]" /> Dịch Vụ Đã Làm
+                    {stats.serviceStats.length > 0 && (
+                      <span className="ml-auto text-[10px] font-bold normal-case tracking-normal bg-[#9E5E6F]/10 text-[#9E5E6F] px-2 py-0.5 rounded-full">
+                        {stats.serviceStats.length} dịch vụ
+                      </span>
+                    )}
                   </h2>
                   {stats.serviceStats.length === 0 ? (
                     <p className="text-xs text-stone-400 italic py-4 text-center">Chưa có dữ liệu</p>
                   ) : (
-                    <div className="space-y-2 max-h-72 overflow-y-auto">
-                      {stats.serviceStats.slice(0, 15).map((srv, idx) => (
+                    <div className="space-y-2 max-h-[28rem] overflow-y-auto pr-1">
+                      {stats.serviceStats.map((srv, idx) => (
                         <div key={srv.name} className="flex items-center justify-between text-xs py-1.5 border-b border-stone-50 last:border-0">
                           <div className="flex items-center gap-2 min-w-0">
-                            <span className="text-[10px] text-stone-400 font-bold w-4 text-right shrink-0">{idx + 1}</span>
+                            <span className="text-[10px] text-stone-400 font-bold w-5 text-right shrink-0">{idx + 1}</span>
                             <span className="font-semibold text-stone-750 truncate">{srv.name}</span>
                             <span className="text-[10px] text-stone-400 shrink-0">×{srv.count}</span>
                           </div>

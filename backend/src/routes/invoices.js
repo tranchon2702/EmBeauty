@@ -696,8 +696,8 @@ router.get('/stats/summary', async (req, res) => {
               },
             },
             { $project: { _id: 0, name: '$_id', count: 1, revenue: 1 } },
-            { $sort: { revenue: -1 } },
-            { $limit: 30 },
+            // Every service performed in the range, not just the top sellers.
+            { $sort: { revenue: -1, count: -1, name: 1 } },
           ],
           serviceTotals: [
             ...serviceLineStages,
